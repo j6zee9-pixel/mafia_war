@@ -402,13 +402,17 @@ export const simpleAuth = {
     if (typeof window === "undefined") return;
     try {
       window.localStorage.setItem("mafia_current_user", JSON.stringify(user));
-    } catch {}
+    } catch {
+      // تجاهل أي خطأ من التخزين المحلي
+    }
   },
   async logout() {
     if (typeof window === "undefined") return;
     try {
       window.localStorage.removeItem("mafia_current_user");
-    } catch {}
+    } catch {
+      // تجاهل أي خطأ من التخزين المحلي
+    }
   },
   async hasToken() {
     if (typeof window === "undefined") return false;
