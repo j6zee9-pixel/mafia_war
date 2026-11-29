@@ -1,0 +1,28 @@
+{
+  "name": "مافيا — لعبة الاستنتاج الجماعية",
+  "short_name": "مافيا",
+  "description": "أنشئ غرفة مافيا، شارك الرمز مع أصدقائك، واكشف من بينكم يكذب. لعبة جماعية عربية من 5 إلى 15 لاعباً.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0a0d",
+  "theme_color": "#0a0a0d",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "https://media.base44.com/images/public/6b0623f5953e3602907e34dc/4d357529fbd6a97ab9a9198fc63ca8bf_generated_image.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://media.base44.com/images/public/6b0623f5953e3602907e34dc/4d357529fbd6a97ab9a9198fc63ca8bf_generated_image.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

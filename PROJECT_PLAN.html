@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>خطة مشروع لعبة مافيا — مراحل التطوير</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      direction: rtl;
+      line-height: 1.6;
+      padding: 2rem;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      padding: 3rem 0;
+      border-bottom: 1px solid #334155;
+      margin-bottom: 2rem;
+    }
+    h1 {
+      font-size: 2.5rem;
+      color: #38bdf8;
+      margin-bottom: 0.5rem;
+    }
+    .subtitle {
+      color: #94a3b8;
+      font-size: 1.1rem;
+    }
+    .goal {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .goal h2 {
+      color: #22d3ee;
+      margin-bottom: 0.75rem;
+    }
+    .goal p {
+      color: #cbd5e1;
+      font-size: 1rem;
+    }
+    .timeline {
+      position: relative;
+      padding-left: 2.5rem;
+      margin-bottom: 3rem;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, #38bdf8, #818cf8);
+    }
+    .phase {
+      position: relative;
+      margin-bottom: 2.5rem;
+      padding-left: 1rem;
+    }
+    .phase::before {
+      content: attr(data-num);
+      position: absolute;
+      left: -2.5rem;
+      top: 0.25rem;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      background: #1e293b;
+      border: 2px solid #38bdf8;
+      color: #38bdf8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+    .phase.completed::before {
+      background: #22c55e;
+      border-color: #22c55e;
+      color: #fff;
+    }
+    .phase h3 {
+      color: #38bdf8;
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    .phase p {
+      color: #94a3b8;
+      margin-bottom: 0.75rem;
+    }
+    .tasks {
+      list-style: none;
+      padding: 0;
+    }
+    .tasks li {
+      padding: 0.5rem 0;
+      color: #cbd5e1;
+      position: relative;
+      padding-right: 1.5rem;
+    }
+    .tasks li::before {
+      content: '▹';
+      position: absolute;
+      right: 0;
+      top: 0.25rem;
+      color: #64748b;
+    }
+    .phase.completed .tasks li::before {
+      color: #22c55e;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: bold;
+      margin-top: 0.5rem;
+    }
+    .badge.current { background: #38bdf8; color: #000; }
+    .badge.upcoming { background: #334155; color: #94a3b8; }
+    .badge.advanced { background: #818cf8; color: #fff; }
+    .badge.final { background: #a78bfa; color: #fff; }
+    footer {
+      text-align: center;
+      padding: 2rem 0;
+      color: #64748b;
+      border-top: 1px solid #334155;
+    }
+    .stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+    .stack span {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #94a3b8;
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎭 لعبة مافيا</h1>
+      <div class="subtitle">خطة التطوير الكاملة — من البداية حتى تطبيق الموبايل مع الذكاء الاصطناعي</div>
+      <div class="stack">
+        <span>React 19</span>
+        <span>TanStack Start</span>
+        <span>Tailwind CSS</span>
+        <span>PWA</span>
+        <span>العربية (RTL)</span>
+      </div>
+    </header>
+
+    <section class="goal">
+      <h2>🎯 الهدف النهائي</h2>
+      <p>إنشاء تطبيق مافيا على الموبايلات (iOS و Android) يدعم اللعب الجماعي الحقيقي عبر الإنترنت، ويحتوي على ذكاء اصطناعي للعب ضد الكمبيوتر عند عدم توفر لاعبين، مع حسابات مستخدمين، نقاط، مستويات، وترتيب عالمي.</p>
+    </section>
+
+    <section class="timeline">
+      <div class="phase completed" data-num="1">
+        <h3>المرحلة 1 — التخلص من Base44 والإعداد للنشر المجاني <span class="badge current">جاري التنفيذ</span></h3>
+        <p>حذف كل ما يتعلق بـ Base44 من المشروع واستبداله بحلول مجانية، وإعداد طريقة الرفع على منصات مثل Cloudflare Pages و Supabase.</p>
+        <ul class="tasks">
+          <li>حذف مجلد base44/ وكل ملفاته (الكيانات والإعدادات)</li>
+          <li>حذف base44Client.js و auth-middleware.js و AuthContext.jsx</li>
+          <li>حذف wrangler.jsonc وتحديث vite.config.js</li>
+          <li>استبدال دوال الخادم التي تعتمد على Base44 بحلول محلية أو مجانية</li>
+          <li>ضمان عمل اللعبة محلياً بدون dependence على Base44</li>
+          <li>توثيق خطوات الرفع على Cloudflare و Supabase</li>
+        </ul>
+      </div>
+
+      <div class="phase" data-num="2">
+        <h3>المرحلة 2 — تحسين اللعبة وجعلها احترافية <span class="badge upcoming">قادم</span></h3>
+        <p>تحسين واجهة المستخدم والتجربة للغة العربية، إضافة تأثيرات صوتية ومرئية، وتحسين الأداء وتجربة الموبايل.</p>
+        <ul class="tasks">
+          <li>تحسين واجهة المستخدم (UI/UX) للاتجاه RTL</li>
+          <li>إضافة تأثيرات صوتية ومرئية احترافية</li>
+          <li>تحسين سرعة التحميل والأداء</li>
+          <li>إضافة شاشات ترحيب وقواعد اللعب تفاعلية</li>
+          <li>تحسين تجربة اللمس والتنقل على الموبايل</li>
+        </ul>
+      </div>
+
+      <div class="phase" data-num="3">
+        <h3>المرحلة 3 — البنية التحتية الجديدة (بديل Base44) <span class="badge upcoming">قادم</span></h3>
+        <p>ربط قاعدة بيانات حقيقية ونظام مصادقة وغرف في الوقت الفعلي لحفظ تقدم اللاعبين.</p>
+        <ul class="tasks">
+          <li>ربط قاعدة بيانات (Supabase PostgreSQL أو Cloudflare D1)</li>
+          <li>نظام مصادقة (تسجيل دخول، حساب، نسيان كلمة مرور)</li>
+          <li>نظام غرف وحضور لاعبين في الوقت الفعلي</li>
+          <li>حفظ تقدم اللاعبين (نقاط، مستويات، سجل ألعاب)</li>
+        </ul>
+      </div>
+
+      <div class="phase" data-num="4">
+        <h3>المرحلة 4 — الذكاء الاصطناعي (مرحلة متقدمة جداً) <span class="badge advanced">متقدم</span></h3>
+        <p>إضافة لاعبين اصطناعيين (Bots) يلعبون دور المافيا والطبيب والمحقق وغيرها من الأدوار.</p>
+        <ul class="tasks">
+          <li>لاعبين اصطناعيين يلعبون أدوار اللعبة</li>
+          <li>اتخاذ قرارات الذكاء الاصطناعي بناءً على حالة اللعبة</li>
+          <li>مستويات صعوبة متدرجة (سهل، متوسط، صعب)</li>
+          <li>اللعب ضد الذكاء الاصطناعي عند عدم توفر لاعبين حقيقيين</li>
+        </ul>
+      </div>
+
+      <div class="phase" data-num="5">
+        <h3>المرحلة 5 — التطبيق على الموبايل والهدف النهائي <span class="badge final">الهدف النهائي</span></h3>
+        <p>تحويل اللعبة إلى تطبيق موبايل قابل للتثبيت ورفعه على متاجر التطبيقات.</p>
+        <ul class="tasks">
+          <li>تحويل إلى PWA متقدم (قابل للتثبيت على الموبايل)</li>
+          <li>أو بناء تطبيق أصلي (Capacitor / React Native)</li>
+          <li>رفع على Google Play و App Store</li>
+          <li>إعلان الإطلاق الرسمي للعبة</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <p>مدير المشروع: مساعدك الذكي • لعبة مافيا — خطة التطوير</p>
+      <p>ملف رفيق: PROJECT_GUIDE.md</p>
+    </footer>
+  </div>
+</body>
+</html>
